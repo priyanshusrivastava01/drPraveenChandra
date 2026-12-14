@@ -68,6 +68,7 @@ export default function Contact() {
     if (!scopeEl) return undefined;
 
     const mm = gsap.matchMedia();
+    const revealCleanups = [];
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
@@ -112,7 +113,7 @@ export default function Contact() {
           toAccent: '#005b94',
         });
 
-        applySectionReveal(hubSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(hubSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 3. PRE-VISIT CHECKLIST & INTERNATIONAL CARE ──
         const prepSec = scopeEl.querySelector('.cnt-prep-stage');
@@ -121,7 +122,7 @@ export default function Contact() {
           fromGradient: 'linear-gradient(180deg, #f5f9fd 0%, #ffffff 100%)',
           toGradient: 'linear-gradient(180deg, #eaf6f3 0%, #f3f9fe 100%)',
         });
-        applySectionReveal(prepSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(prepSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 4. 24/7 EMERGENCY FINALE ──
         const emgSec = scopeEl.querySelector('.cnt-emergency-band');
@@ -129,13 +130,15 @@ export default function Contact() {
           fromGradient: 'linear-gradient(155deg, #05223a 0%, #083d66 60%, #0a5870 100%)',
           toGradient: 'linear-gradient(155deg, #082e4d 0%, #0a5172 60%, #0d7279 100%)',
         });
-        applySectionReveal(emgSec, { enterFrom: 'up', stagger: 0.05 });
+        revealCleanups.push(applySectionReveal(emgSec, { enterFrom: 'up', stagger: 0.05 }));
 
       }, scopeEl);
 
       const timer = setTimeout(() => ScrollTrigger.refresh(), 140);
       return () => {
         clearTimeout(timer);
+        revealCleanups.forEach((cleanup) => cleanup());
+        revealCleanups.length = 0;
         ctx.revert();
       };
     });

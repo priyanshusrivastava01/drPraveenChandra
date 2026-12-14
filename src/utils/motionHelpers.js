@@ -8,8 +8,14 @@ gsap.registerPlugin(ScrollTrigger);
  * Animates numeric values on elements containing a number (e.g. "30+", "15,000+", "100%").
  * Replayable on bidirectional scroll and preserves prefix/suffix/comma formatting.
  */
-export function animateNumericCounters(elements, scrollTrigger) {
+export function animateNumericCounters(elements, scrollTrigger = {}) {
   const list = gsap.utils.toArray(elements);
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  const { delay: baseDelay = 0, ...stOptions } = scrollTrigger;
+
   list.forEach((el, idx) => {
     const raw = (el.dataset.targetText || el.textContent || '').trim();
     el.dataset.targetText = raw;
@@ -21,27 +27,38 @@ export function animateNumericCounters(elements, scrollTrigger) {
     const target = parseInt(numStr.replace(/,/g, ''), 10);
     if (!Number.isFinite(target) || target <= 1 || /^(st|nd|rd|th)\b/i.test(suffix)) return;
 
+    if (prefersReduced) {
+      el.textContent = raw;
+      return;
+    }
+
     const useCommas = numStr.includes(',');
     const counter = { value: 0 };
 
-    gsap.to(counter, {
-      value: target,
-      duration: 0.9,
-      delay: idx * 0.06,
-      ease: 'power2.out',
-      scrollTrigger: {
-        toggleActions: 'play none play none',
-        ...scrollTrigger,
-      },
-      onUpdate: () => {
-        const rounded = Math.round(counter.value);
-        const formatted = useCommas ? rounded.toLocaleString('en-US') : String(rounded);
-        el.textContent = `${prefix}${formatted}${suffix}`;
-      },
-      onComplete: () => {
-        el.textContent = raw;
-      },
-    });
+    gsap.fromTo(
+      counter,
+      { value: 0 },
+      {
+        value: target,
+        duration: 0.9,
+        delay: baseDelay + idx * 0.06,
+        ease: 'power2.out',
+        immediateRender: false,
+        scrollTrigger: {
+          once: true,
+          toggleActions: 'play none none none',
+          ...stOptions,
+        },
+        onUpdate: () => {
+          const rounded = Math.round(counter.value);
+          const formatted = useCommas ? rounded.toLocaleString('en-US') : String(rounded);
+          el.textContent = `${prefix}${formatted}${suffix}`;
+        },
+        onComplete: () => {
+          el.textContent = raw;
+        },
+      }
+    );
   });
 }
 
@@ -51,6 +68,7 @@ export function animateNumericCounters(elements, scrollTrigger) {
  */
 export function animateProgressiveHeader(sectionEl, { start = 'top 92%', end = 'top 36%' } = {}) {
   if (!sectionEl) return null;
+  sectionEl.dataset.progressiveHeader = '1';
 
   const kicker = sectionEl.querySelector('.section-kicker, .hero-editorial-kicker');
   const words = gsap.utils.toArray(sectionEl.querySelectorAll('.section-heading .split-word-inner, h2 .split-word-inner'));

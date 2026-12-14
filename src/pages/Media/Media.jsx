@@ -82,6 +82,7 @@ export default function Media() {
     if (!scopeEl) return undefined;
 
     const mm = gsap.matchMedia();
+    const revealCleanups = [];
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
@@ -139,7 +140,7 @@ export default function Media() {
           toAccent: '#005b94',
         });
 
-        applySectionReveal(arcSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(arcSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 3. BROADSHEET PRESS ARCHIVE — Shrinking Center Feature & Crossing Wings ──
         const newsSec = scopeEl.querySelector('.media-news-stage');
@@ -151,7 +152,7 @@ export default function Media() {
           fromAccent: '#005b94',
           toAccent: '#097c7c',
         });
-        applySectionReveal(newsSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(newsSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 4. 5-PHOTO CONTACT SHEET — Expanding Clip Aperture & Wave Tiles ──
         const galSec = scopeEl.querySelector('.media-zigzag-gallery');
@@ -160,7 +161,7 @@ export default function Media() {
           fromBg: '#ffffff',
           toBg: '#eef6fd',
         });
-        applySectionReveal(galSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(galSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 5. CTA FINALE ──
         const ctaSec = scopeEl.querySelector('.med-cta-ribbon');
@@ -168,12 +169,14 @@ export default function Media() {
           fromGradient: 'linear-gradient(135deg, #094d7a 0%, #0a6394 55%, #0b6e80 100%)',
           toGradient: 'linear-gradient(135deg, #06395c 0%, #0a5875 55%, #0c787a 100%)',
         });
-        applySectionReveal(ctaSec, { enterFrom: 'up', stagger: 0.05 });
+        revealCleanups.push(applySectionReveal(ctaSec, { enterFrom: 'up', stagger: 0.05 }));
       }, scopeEl);
 
       const timer = setTimeout(() => ScrollTrigger.refresh(), 140);
       return () => {
         clearTimeout(timer);
+        revealCleanups.forEach((cleanup) => cleanup());
+        revealCleanups.length = 0;
         ctx.revert();
       };
     });
@@ -649,9 +652,7 @@ export default function Media() {
         </div>
       )}
 
-      {modalVideo && (
-        <VideoModal video={modalVideo} onClose={() => setModalVideo(null)} />
-      )}
+      <VideoModal video={modalVideo} onClose={() => setModalVideo(null)} />
     </div>
   );
 }

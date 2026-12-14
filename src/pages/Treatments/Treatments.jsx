@@ -108,6 +108,7 @@ export default function Treatments() {
     if (!scopeEl) return undefined;
 
     const mm = gsap.matchMedia();
+    const revealCleanups = [];
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
@@ -137,6 +138,7 @@ export default function Treatments() {
         animateNumericCounters('.trt-counter-val', {
           trigger: '.treatments-hero-monument',
           start: 'top 95%',
+          delay: 0.32,
         });
 
         gsap
@@ -163,7 +165,7 @@ export default function Treatments() {
           toAccent: '#097c7c',
         });
 
-        applySectionReveal(dirSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(dirSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 3. CATALOG INTRO BAND ──
         const introBand = scopeEl.querySelector('.trt-catalog-intro-band');
@@ -172,23 +174,23 @@ export default function Treatments() {
           fromBg: '#ffffff',
           toBg: '#f3f9fe',
         });
-        applySectionReveal(introBand, { enterFrom: 'up', stagger: 0.05 });
+        revealCleanups.push(applySectionReveal(introBand, { enterFrom: 'up', stagger: 0.05 }));
 
         // ── 4. CATALOG BANDS — Complementary color shifts + per-band reveal ──
         const iceBands = gsap.utils.toArray('.trt-band-shell--ice');
         iceBands.forEach((b) => {
           applyScrollColorShift(b, { fromBg: '#f5f9fd', toBg: '#e4f0fa', accentSelector: '.trt-cat-meta', fromAccent: '#005b94', toAccent: '#097c7c' });
-          applySectionReveal(b, { enterFrom: 'up', stagger: 0.05 });
+          revealCleanups.push(applySectionReveal(b, { enterFrom: 'up', stagger: 0.05 }));
         });
         const whiteBands = gsap.utils.toArray('.trt-band-shell--white');
         whiteBands.forEach((b) => {
           applyScrollColorShift(b, { fromBg: '#ffffff', toBg: '#f0f7fc' });
-          applySectionReveal(b, { enterFrom: 'up', stagger: 0.05 });
+          revealCleanups.push(applySectionReveal(b, { enterFrom: 'up', stagger: 0.05 }));
         });
         const stoneBands = gsap.utils.toArray('.trt-band-shell--stone');
         stoneBands.forEach((b) => {
           applyScrollColorShift(b, { fromBg: '#f6f4ef', toBg: '#eaf3fa' });
-          applySectionReveal(b, { enterFrom: 'up', stagger: 0.05 });
+          revealCleanups.push(applySectionReveal(b, { enterFrom: 'up', stagger: 0.05 }));
         });
         const sapphireBands = gsap.utils.toArray('.trt-band-shell--sapphire');
         sapphireBands.forEach((b) => {
@@ -196,17 +198,17 @@ export default function Treatments() {
             fromGradient: 'linear-gradient(155deg, #05223a 0%, #083d66 60%, #0a5870 100%)',
             toGradient: 'linear-gradient(155deg, #04192b 0%, #094c6e 60%, #0d6d76 100%)',
           });
-          applySectionReveal(b, { enterFrom: 'up', stagger: 0.05 });
+          revealCleanups.push(applySectionReveal(b, { enterFrom: 'up', stagger: 0.05 }));
         });
 
         const stackedFeatures = gsap.utils.toArray('.trt-stacked-feature');
         stackedFeatures.forEach((panel) => {
-          applySectionReveal(panel, { enterFrom: 'up', stagger: 0.05 });
+          revealCleanups.push(applySectionReveal(panel, { enterFrom: 'up', stagger: 0.05 }));
         });
 
         const duoSpreads = gsap.utils.toArray('.trt-duo-spread');
         duoSpreads.forEach((spread) => {
-          applySectionReveal(spread, { enterFrom: 'up', stagger: 0.05 });
+          revealCleanups.push(applySectionReveal(spread, { enterFrom: 'up', stagger: 0.05 }));
         });
 
         // ── 5. COMPARISON STAGE & APPOINTMENT BANNER ──
@@ -216,19 +218,21 @@ export default function Treatments() {
           fromGradient: 'linear-gradient(180deg, #f6f4ef 0%, #ffffff 100%)',
           toGradient: 'linear-gradient(180deg, #edf4fa 0%, #f5f9fd 100%)',
         });
-        applySectionReveal(cmpSec, { enterFrom: 'up', stagger: 0.05 });
+        revealCleanups.push(applySectionReveal(cmpSec, { enterFrom: 'up', stagger: 0.05 }));
 
         const apptSec = scopeEl.querySelector('.trt-appointment-banner');
         applyScrollColorShift(apptSec, {
           fromGradient: 'linear-gradient(155deg, #05223a 0%, #083d66 60%, #0a5870 100%)',
           toGradient: 'linear-gradient(155deg, #07385c 0%, #0a5275 60%, #0c747a 100%)',
         });
-        applySectionReveal(apptSec, { enterFrom: 'up', stagger: 0.05 });
+        revealCleanups.push(applySectionReveal(apptSec, { enterFrom: 'up', stagger: 0.05 }));
       }, scopeEl);
 
       const timer = setTimeout(() => ScrollTrigger.refresh(), 140);
       return () => {
         clearTimeout(timer);
+        revealCleanups.forEach((cleanup) => cleanup());
+        revealCleanups.length = 0;
         ctx.revert();
       };
     });

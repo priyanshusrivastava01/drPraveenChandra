@@ -31,6 +31,7 @@ export default function BlogDetail() {
     if (!scopeEl) return undefined;
 
     const mm = gsap.matchMedia();
+    const revealCleanups = [];
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         initSectionOverlapTransitions(scopeEl, ':scope > section');
@@ -66,24 +67,28 @@ export default function BlogDetail() {
 
         const bodySec = scopeEl.querySelector('.blog-detail-stage');
         applyScrollColorShift(bodySec, { fromBg: '#ffffff', toBg: '#f6fafd' });
-        applySectionReveal(bodySec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(bodySec, { enterFrom: 'up', stagger: 0.06 }));
 
         const relSec = scopeEl.querySelector('.blog-related-stage');
         animateProgressiveHeader(relSec);
         applyScrollColorShift(relSec, { fromBg: '#f6f4ef', toBg: '#eaf4fb' });
-        applySectionReveal(relSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(relSec, { enterFrom: 'up', stagger: 0.06 }));
 
         const ctaSec = scopeEl.querySelector('.blog-cta-ribbon');
         applyScrollColorShift(ctaSec, {
           fromGradient: 'linear-gradient(135deg, #094d7a 0%, #0a6394 55%, #0b6e80 100%)',
           toGradient: 'linear-gradient(135deg, #06395c 0%, #0a5875 55%, #0c787a 100%)',
         });
-        applySectionReveal(ctaSec, { enterFrom: 'up', stagger: 0.05 });
+        revealCleanups.push(applySectionReveal(ctaSec, { enterFrom: 'up', stagger: 0.05 }));
 
       }, scopeEl);
 
       ScrollTrigger.refresh();
-      return () => ctx.revert();
+      return () => {
+        revealCleanups.forEach((cleanup) => cleanup());
+        revealCleanups.length = 0;
+        ctx.revert();
+      };
     });
 
     return () => mm.revert();

@@ -91,6 +91,7 @@ export default function About() {
     if (!scopeEl) return undefined;
 
     const mm = gsap.matchMedia();
+    const revealCleanups = [];
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
@@ -136,7 +137,7 @@ export default function About() {
           toAccent: '#097c7c',
         });
 
-        applySectionReveal(careerSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(careerSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 3. ACADEMIC & FELLOWSHIPS — Progressive Header + Color Shift ──
         const acadSec = scopeEl.querySelector('.about-academic-stage');
@@ -148,7 +149,7 @@ export default function About() {
           fromAccent: '#f0c975',
           toAccent: '#7ec8f0',
         });
-        applySectionReveal(acadSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(acadSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 4. HONORS & FIRSTS — Progressive Header + Color Shift ──
         const ledgerSec = scopeEl.querySelector('.about-ledger-stage');
@@ -160,7 +161,7 @@ export default function About() {
           fromAccent: '#b8821c',
           toAccent: '#005b94',
         });
-        applySectionReveal(ledgerSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(ledgerSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 5. CTA FINALE ──
         const ctaSec = scopeEl.querySelector('.about-cta-ribbon');
@@ -168,12 +169,14 @@ export default function About() {
           fromGradient: 'linear-gradient(135deg, #094d7a 0%, #0a6394 55%, #0b6e80 100%)',
           toGradient: 'linear-gradient(135deg, #063d61 0%, #0a5875 55%, #0c787a 100%)',
         });
-        applySectionReveal(ctaSec, { enterFrom: 'up', stagger: 0.05 });
+        revealCleanups.push(applySectionReveal(ctaSec, { enterFrom: 'up', stagger: 0.05 }));
       }, scopeEl);
 
       const timer = setTimeout(() => ScrollTrigger.refresh(), 140);
       return () => {
         clearTimeout(timer);
+        revealCleanups.forEach((cleanup) => cleanup());
+        revealCleanups.length = 0;
         ctx.revert();
       };
     });

@@ -422,4 +422,10 @@ h1, h2, h3, h4, h5, h6 {
   .btn-clinical {
     min-height: 44px;
   }
+  .overlap-stage {
+    will-change: auto;
+  }
+  .overlap-stage--incoming {
+    box-shadow: 0 -14px 32px rgba(5, 34, 58, 0.14);
+  }
 }

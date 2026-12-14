@@ -52,6 +52,7 @@ export default function Blog() {
     if (!scopeEl) return undefined;
 
     const mm = gsap.matchMedia();
+    const revealCleanups = [];
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
@@ -96,7 +97,7 @@ export default function Blog() {
           toGradient: 'linear-gradient(180deg, #eef6fd 0%, #eaf6f3 100%)',
         });
 
-        applySectionReveal(featSec, { enterFrom: 'up', stagger: 0.06 });
+        revealCleanups.push(applySectionReveal(featSec, { enterFrom: 'up', stagger: 0.06 }));
 
         // ── 3. CONSULTATION CTA STAGE ──
         const ctaSec = scopeEl.querySelector('.blog-cta-ribbon');
@@ -104,13 +105,15 @@ export default function Blog() {
           fromGradient: 'linear-gradient(135deg, #094d7a 0%, #0a6394 55%, #0b6e80 100%)',
           toGradient: 'linear-gradient(135deg, #06395c 0%, #0a5875 55%, #0c787a 100%)',
         });
-        applySectionReveal(ctaSec, { enterFrom: 'up', stagger: 0.05 });
+        revealCleanups.push(applySectionReveal(ctaSec, { enterFrom: 'up', stagger: 0.05 }));
 
       }, scopeEl);
 
       const timer = setTimeout(() => ScrollTrigger.refresh(), 140);
       return () => {
         clearTimeout(timer);
+        revealCleanups.forEach((cleanup) => cleanup());
+        revealCleanups.length = 0;
         ctx.revert();
       };
     });
@@ -124,6 +127,7 @@ export default function Blog() {
     if (!scopeEl) return undefined;
 
     const mm = gsap.matchMedia();
+    const revealCleanups = [];
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
@@ -160,14 +164,20 @@ export default function Blog() {
           );
         }
 
-        applySectionReveal(scopeEl.querySelector('.blog-listing-stage'), {
-          enterFrom: 'up',
-          stagger: 0.06,
-        });
+        revealCleanups.push(
+          applySectionReveal(scopeEl.querySelector('.blog-listing-stage'), {
+            enterFrom: 'up',
+            stagger: 0.06,
+          })
+        );
       }, scopeEl);
 
       ScrollTrigger.refresh();
-      return () => ctx.revert();
+      return () => {
+        revealCleanups.forEach((cleanup) => cleanup());
+        revealCleanups.length = 0;
+        ctx.revert();
+      };
     });
 
     return () => mm.revert();

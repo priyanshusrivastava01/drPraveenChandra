@@ -11,12 +11,6 @@
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  animation: vmodalFade 200ms ease;
-}
-
-@keyframes vmodalFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 .vmodal-card {
@@ -27,12 +21,14 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: 0 28px 70px rgba(11, 34, 57, 0.25);
-  animation: vmodalRise 240ms var(--ease-out-expo);
 }
 
-@keyframes vmodalRise {
-  from { opacity: 0; transform: translateY(14px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@media (max-width: 768px) {
+  .vmodal-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(11, 34, 57, 0.72);
+  }
 }
 
 .vmodal-topbar {

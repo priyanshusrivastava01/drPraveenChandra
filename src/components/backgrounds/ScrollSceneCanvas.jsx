@@ -60,12 +60,20 @@ export default function ScrollSceneCanvas({
 
     const resize = () => {
       const rect = triggerEl.getBoundingClientRect();
-      state.width = Math.max(1, Math.round(rect.width));
-      state.height = Math.max(1, Math.round(rect.height));
-      state.dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const nextWidth = Math.max(1, Math.round(rect.width));
+      const nextHeight = Math.max(1, Math.round(rect.height));
+      const maxDpr = window.innerWidth <= 768 ? 1.25 : 1.5;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      if (nextWidth === state.width && nextHeight === state.height && nextDpr === state.dpr) {
+        return false;
+      }
+      state.width = nextWidth;
+      state.height = nextHeight;
+      state.dpr = nextDpr;
       canvas.width = Math.round(state.width * state.dpr);
       canvas.height = Math.round(state.height * state.dpr);
       ctx2d.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+      return true;
     };
 
     // 1. GIANT ANATOMICAL HEART CHAMBER, AORTIC ARCH & CORONARY PULSE RINGS
@@ -383,8 +391,7 @@ export default function ScrollSceneCanvas({
     renderFrame();
 
     const ro = new ResizeObserver(() => {
-      resize();
-      renderFrame();
+      if (resize()) renderFrame();
     });
     ro.observe(triggerEl);
 
