@@ -1,0 +1,550 @@
+/* TechnologyPage.css — Cinematic Cath Lab Architecture & Pinned Scroll Walkthrough */
+
+.ada-tech-page {
+  position: relative;
+  overflow-x: clip;
+}
+
+.tech-scroll-bar {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 45;
+  background: rgba(11, 107, 120, 0.14);
+  pointer-events: none;
+}
+
+.tech-scroll-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ada-gold);
+  transform-origin: left center;
+}
+
+/* ── 1. DARK CATH LAB HERO + EXPANDING FILMSTRIP ── */
+.tech-hero-stage {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #04182a 0%, #062b4a 60%, #09495e 100%);
+  color: #ffffff;
+  padding: calc(var(--header-h) + clamp(2rem, 4vw, 3.25rem)) 0 clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.tech-hero-rings {
+  position: absolute;
+  right: -12%;
+  top: -15%;
+  width: clamp(380px, 50vw, 720px);
+  height: auto;
+  pointer-events: none;
+}
+
+.tech-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.tech-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(227, 240, 250, 0.7);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.tech-breadcrumb a:hover {
+  color: #ffffff;
+}
+
+.tech-hero-top {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.tech-hero-title {
+  font-size: clamp(3rem, 6.4vw, 5.8rem);
+  line-height: 0.96;
+  color: #ffffff;
+  margin-top: 0.5rem;
+}
+
+.tech-hero-lead {
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--ada-ink-light-muted);
+}
+
+.tech-strip-track {
+  display: flex;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.tech-strip-card {
+  position: relative;
+  flex: 0 1 7.5rem;
+  min-width: 4.5rem;
+  height: clamp(260px, 28vw, 340px);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #082d4a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: left;
+  transition: flex-basis 300ms ease-in-out, flex-grow 300ms ease-in-out, border-color 220ms ease;
+}
+
+.tech-strip-card.is-active {
+  flex: 1 1 26rem;
+  min-width: min(26rem, 56vw);
+  border-color: #f0c975;
+}
+
+.tech-strip-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tech-strip-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 24, 42, 0.1) 25%, rgba(4, 24, 42, 0.88) 100%);
+  pointer-events: none;
+}
+
+.tech-strip-num {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(4, 24, 42, 0.78);
+  color: #f0c975;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.tech-strip-caption {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.tech-strip-card.is-active .tech-strip-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tech-strip-caption small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0c975;
+  margin-bottom: 0.2rem;
+}
+
+.tech-strip-caption strong {
+  display: block;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.tech-strip-link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f0c975;
+  border-bottom: 1px solid rgba(240, 201, 117, 0.55);
+  padding-bottom: 2px;
+}
+
+.tech-strip-link:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* ── 2. PINNED SCROLL-DRIVEN 5-SYSTEM WALKTHROUGH ── */
+.tech-walkthrough-section {
+  background: var(--ada-light);
+  color: var(--ada-ink-dark);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+}
+
+.tech-walk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.tech-walk-h2 {
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  color: var(--ada-ink-dark);
+  margin-top: 0.4rem;
+}
+
+.tech-walk-counter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ada-teal);
+}
+
+.tech-walk-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.15fr 0.95fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+}
+
+.tech-walk-rail-wrap {
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.tech-walk-progress-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ada-border-dark);
+}
+
+.tech-walk-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ada-teal);
+  transform-origin: top center;
+}
+
+.tech-walk-rail {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ada-border-dark);
+}
+
+.tech-walk-step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.85rem 0.25rem;
+  border-bottom: 1px solid var(--ada-border-dark);
+  text-align: left;
+  opacity: 0.6;
+  transition: opacity 180ms ease, padding-left 200ms var(--ease-expo);
+}
+
+.tech-walk-step.is-active,
+.tech-walk-step:hover {
+  opacity: 1;
+  padding-left: 0.5rem;
+}
+
+.tech-walk-step-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ada-gold);
+}
+
+.tech-walk-step-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ada-ink-dark);
+  line-height: 1.3;
+}
+
+.tech-walk-plate {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #082d4a;
+  box-shadow: 0 24px 52px rgba(5, 34, 58, 0.18);
+}
+
+.tech-walk-plate-img,
+.tech-walk-plate-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tech-walk-plate-index {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 4px 16px rgba(5, 34, 58, 0.6);
+  pointer-events: none;
+}
+
+.tech-walk-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ada-teal);
+  margin-bottom: 0.4rem;
+}
+
+.tech-walk-dossier h3 {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  line-height: 1.1;
+  color: var(--ada-ink-dark);
+  margin-bottom: 1rem;
+}
+
+.tech-walk-spec {
+  padding-top: 0.8rem;
+  margin-top: 0.8rem;
+  border-top: 1px solid var(--ada-border-dark);
+}
+
+.tech-walk-spec span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ada-gold);
+  margin-bottom: 0.22rem;
+}
+
+.tech-walk-spec p {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--ada-ink-dark-muted);
+}
+
+.tech-walk-cta {
+  margin-top: 1.35rem;
+}
+
+/* ── 3. INTERACTIVE ANATOMICAL BLUEPRINT ── */
+.tech-blueprint-section {
+  background: var(--ada-dark);
+  color: var(--ada-ink-light);
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+}
+
+.tech-blueprint-head {
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.tech-blueprint-h2 {
+  font-size: clamp(2.3rem, 4.5vw, 3.9rem);
+  line-height: 1.04;
+  color: #ffffff;
+  margin-top: 0.4rem;
+}
+
+.tech-blueprint-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.tech-blueprint-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ada-border-light);
+}
+
+.tech-blueprint-btn {
+  padding: 1.1rem 0.5rem;
+  border-bottom: 1px solid var(--ada-border-light);
+  border-left: 3px solid transparent;
+  text-align: left;
+  opacity: 0.66;
+  transition: opacity 180ms ease, padding-left 200ms var(--ease-expo), border-color 180ms ease;
+}
+
+.tech-blueprint-btn.is-active,
+.tech-blueprint-btn:hover {
+  opacity: 1;
+  padding-left: 1rem;
+  border-left-color: #f0c975;
+}
+
+.tech-bp-btn-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.tech-bp-btn-top span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f0c975;
+}
+
+.tech-bp-btn-top small {
+  font-size: 0.7rem;
+  color: var(--ada-ink-light-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tech-blueprint-btn strong {
+  display: block;
+  font-size: 1.45rem;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.tech-blueprint-btn p {
+  font-size: 0.86rem;
+  color: var(--ada-ink-light-muted);
+  margin-top: 0.2rem;
+}
+
+.tech-blueprint-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tech-bp-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--ada-border-light);
+  background: #082d4a;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.32);
+}
+
+.tech-bp-media-frame,
+.tech-bp-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tech-bp-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.tech-bp-device {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f0c975;
+}
+
+.tech-bp-info p {
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--ada-ink-light-muted);
+}
+
+/* ── 4. CATH LAB CTA ── */
+.tech-cta-section {
+  position: relative;
+  min-height: clamp(360px, 48vh, 480px);
+  display: flex;
+  align-items: center;
+  background: var(--ada-dark);
+  color: #ffffff;
+  overflow: hidden;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+}
+
+.tech-cta-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.tech-cta-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tech-cta-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5, 34, 58, 0.92) 0%, rgba(5, 34, 58, 0.72) 100%);
+}
+
+.tech-cta-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.tech-cta-inner h2 {
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 1.04;
+  color: #ffffff;
+  margin: 0.55rem 0 1.75rem;
+}
+
+.tech-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (max-width: 960px) {
+  .tech-hero-top,
+  .tech-walk-grid,
+  .tech-blueprint-grid {
+    grid-template-columns: 1fr;
+  }
+  .tech-walkthrough-section {
+    min-height: auto;
+  }
+  .tech-strip-track {
+    flex-direction: column;
+  }
+  .tech-strip-card,
+  .tech-strip-card.is-active {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+  .tech-strip-card {
+    height: 76px;
+  }
+  .tech-strip-card.is-active {
+    height: 230px;
+  }
+  .tech-strip-caption {
+    opacity: 1;
+    transform: none;
+  }
+}

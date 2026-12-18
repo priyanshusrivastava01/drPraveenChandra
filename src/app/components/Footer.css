@@ -1,0 +1,261 @@
+/* Footer.css – Aventura Dental Arts Dark Editorial Footer */
+
+.ada-footer {
+  background: var(--ada-dark);
+  color: var(--ada-ink-light);
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0 2rem;
+  border-top: 1px solid var(--ada-border-light);
+}
+
+.ada-footer-book-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--ada-border-light);
+}
+
+.ada-footer-book-title {
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  color: var(--ada-ink-light);
+  margin-bottom: 1.5rem;
+}
+
+.ada-footer-book-title em {
+  font-style: italic;
+}
+
+.ada-footer-loc-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ada-ink-light-muted);
+  margin-bottom: 0.65rem;
+}
+
+.ada-footer-loc-pills {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.ada-loc-pill {
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--ada-border-light);
+  font-size: 0.8rem;
+  color: var(--ada-ink-light-muted);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.ada-loc-pill.is-active,
+.ada-loc-pill:hover {
+  background: #ffffff;
+  color: var(--ada-dark);
+  border-color: #ffffff;
+}
+
+.ada-footer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.ada-footer-form-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ada-footer-form-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f0c975;
+}
+
+.ada-footer-form-note {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ada-ink-light-muted);
+  margin: 0;
+}
+
+.ada-footer-inputs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.ada-footer-msg-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ada-footer-form input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ada-border-light);
+  padding: 0.75rem 0;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 180ms ease;
+}
+
+.ada-footer-form select {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ada-border-light);
+  padding: 0.75rem 0;
+  color: #fff;
+  font: inherit;
+}
+.ada-footer-form select option { color: var(--ada-dark); }
+
+.ada-footer-form input:focus {
+  border-bottom-color: #ffffff;
+}
+
+.ada-footer-form input::placeholder {
+  color: var(--ada-ink-light-muted);
+}
+
+.ada-footer-submit {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: var(--ada-dark);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: transform 200ms var(--ease-expo);
+}
+
+.ada-footer-submit:hover {
+  transform: scale(1.08);
+}
+
+.ada-footer-confirm {
+  font-size: 0.84rem;
+  color: #a9e5bb;
+}
+
+.ada-footer-contact-cta { align-items: flex-start; gap: 1rem; }
+.ada-footer-contact-cta p { color: var(--ada-ink-light-muted); font-size: 0.9rem; max-width: 42ch; }
+.ada-footer-contact-cta .ada-footer-phone { margin: 0; }
+
+.ada-footer-cols {
+  display: grid;
+  grid-template-columns: 0.7fr 0.7fr 2fr;
+  gap: 2.5rem;
+  padding: clamp(2.5rem, 4.5vw, 4rem) 0;
+  border-bottom: 1px solid var(--ada-border-light);
+}
+
+.ada-footer-col-title {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ada-ink-light-muted);
+  margin-bottom: 1rem;
+}
+
+.ada-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ada-footer-col li a {
+  font-size: 0.88rem;
+  color: var(--ada-ink-light);
+  transition: opacity 180ms ease;
+}
+
+.ada-footer-col li a:hover {
+  opacity: 0.65;
+}
+
+.ada-footer-loc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.ada-footer-locations .ada-footer-loc-grid { grid-template-columns: 1fr; }
+
+.ada-footer-loc-card h4 {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+
+.ada-footer-loc-card p {
+  font-size: 0.8rem;
+  color: var(--ada-ink-light-muted);
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+}
+
+.ada-footer-phone {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 0.55rem;
+}
+
+.ada-footer-hours {
+  font-size: 0.74rem;
+  color: var(--ada-ink-light-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ada-footer-bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: var(--ada-ink-light-muted);
+}
+
+.ada-footer-disclaimer { color: var(--ada-ink-light-muted); font-size: 0.76rem; max-width: 60ch; text-align: right; }
+
+.ada-footer-legal {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .ada-footer-book-row,
+  .ada-footer-cols,
+  .ada-footer-loc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ada-footer-inputs-row {
+    grid-template-columns: 1fr;
+  }
+}

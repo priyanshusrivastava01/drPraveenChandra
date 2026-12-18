@@ -1,0 +1,443 @@
+/* AboutPage.css — Dedicated Doctor Biography, Credentials & Career Dossier */
+
+.ada-bio-page {
+  position: relative;
+  overflow-x: clip;
+}
+
+.bio-page-progress {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  bottom: 0;
+  width: 3px;
+  z-index: 40;
+  background: rgba(11, 107, 120, 0.12);
+  pointer-events: none;
+}
+
+.bio-page-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ada-teal);
+  transform-origin: top center;
+}
+
+/* ── 1. BIOGRAPHY DOSSIER ── */
+.bio-dossier-section {
+  background: var(--ada-light);
+  color: var(--ada-ink-dark);
+  padding: calc(var(--header-h) + clamp(2rem, 4vw, 3.25rem)) 0 clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.bio-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ada-ink-dark-muted);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.bio-breadcrumb a:hover {
+  color: var(--ada-teal);
+}
+
+.bio-dossier-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+.bio-portrait-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bio-portrait-frame {
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #082d4a;
+  box-shadow: 0 22px 48px rgba(5, 34, 58, 0.16);
+}
+
+.bio-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bio-quick-facts {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ada-border-dark);
+}
+
+.bio-quick-facts > div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.75rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--ada-border-dark);
+  font-size: 0.84rem;
+}
+
+.bio-quick-facts dt {
+  font-weight: 700;
+  color: var(--ada-teal);
+}
+
+.bio-quick-facts dd {
+  color: var(--ada-ink-dark);
+  line-height: 1.45;
+}
+
+.bio-narrative-col {
+  padding-top: 0.35rem;
+}
+
+.bio-headline {
+  font-size: clamp(2.8rem, 5.6vw, 5.2rem);
+  line-height: 0.98;
+  color: var(--ada-ink-dark);
+  margin: 0.55rem 0 0.65rem;
+}
+
+.bio-subrole {
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  font-weight: 600;
+  color: var(--ada-teal);
+  margin-bottom: 1.75rem;
+}
+
+.bio-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  line-height: 1.72;
+  color: var(--ada-ink-dark-muted);
+  max-width: 58ch;
+}
+
+.bio-dossier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+/* ── 2. EDUCATION & FELLOWSHIPS ── */
+.bio-education-section {
+  background: var(--ada-dark);
+  color: var(--ada-ink-light);
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+}
+
+.bio-section-intro {
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.bio-section-h2 {
+  font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+  line-height: 1.04;
+  color: var(--ada-ink-dark);
+  margin-top: 0.45rem;
+}
+
+.bio-section-h2--light {
+  color: #ffffff;
+}
+
+.bio-edu-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.bio-col-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f0c975;
+  margin-bottom: 1rem;
+}
+
+.bio-edu-list {
+  border-top: 1px solid var(--ada-border-light);
+}
+
+.bio-edu-item {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--ada-border-light);
+}
+
+.bio-edu-year {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #f0c975;
+}
+
+.bio-edu-item h4 {
+  font-size: 1.35rem;
+  color: #ffffff;
+  margin-bottom: 0.2rem;
+}
+
+.bio-edu-item p {
+  font-size: 0.88rem;
+  color: var(--ada-ink-light-muted);
+}
+
+.bio-fellowships-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.bio-fellow-card {
+  padding: 1.1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--ada-border-light);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.bio-fellow-card:hover {
+  border-color: #f0c975;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.bio-fellow-card strong {
+  font-size: 1.55rem;
+  color: #f0c975;
+  line-height: 1.1;
+}
+
+.bio-fellow-card span {
+  font-size: 0.84rem;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+.bio-fellow-card small {
+  font-size: 0.72rem;
+  color: var(--ada-ink-light-muted);
+}
+
+/* ── 3. VERTICAL INSTITUTIONAL TIMELINE ── */
+.bio-timeline-section {
+  background: var(--ada-light);
+  color: var(--ada-ink-dark);
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+}
+
+.bio-timeline-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-left: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.bio-spine-track {
+  position: absolute;
+  left: 5px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--ada-border-dark);
+}
+
+.bio-spine-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ada-teal);
+  transform-origin: top center;
+}
+
+.bio-chapter-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.bio-chapter-dot {
+  position: absolute;
+  left: calc(-1 * clamp(1.5rem, 3vw, 2.5rem) + 1px);
+  top: 0.35rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--ada-teal);
+  box-shadow: 0 0 0 4px var(--ada-light);
+}
+
+.bio-chapter-period {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ada-gold);
+  margin-bottom: 0.35rem;
+}
+
+.bio-chapter-meta h3 {
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  line-height: 1.12;
+  color: var(--ada-ink-dark);
+}
+
+.bio-chapter-role {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ada-teal);
+  margin: 0.3rem 0 0.65rem;
+}
+
+.bio-chapter-desc {
+  font-size: 0.94rem;
+  line-height: 1.64;
+  color: var(--ada-ink-dark-muted);
+}
+
+.bio-chapter-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #082d4a;
+  box-shadow: 0 18px 40px rgba(5, 34, 58, 0.14);
+}
+
+.bio-chapter-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bio-chapter-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.25rem 1rem 0.65rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 34, 58, 0.84) 100%);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+/* ── 4. HONORS & AWARDS LEDGER ── */
+.bio-honors-section {
+  background: var(--ada-dark);
+  color: var(--ada-ink-light);
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+}
+
+.bio-honors-list {
+  border-top: 1px solid var(--ada-border-light);
+}
+
+.bio-honor-row {
+  display: grid;
+  grid-template-columns: 44px 120px 1fr auto;
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--ada-border-light);
+}
+
+.bio-honor-idx {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(227, 240, 250, 0.55);
+}
+
+.bio-honor-year {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f0c975;
+}
+
+.bio-honor-main h3 {
+  font-size: 1.45rem;
+  color: #ffffff;
+  margin-bottom: 0.3rem;
+}
+
+.bio-honor-main p {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ada-ink-light-muted);
+  max-width: 64ch;
+}
+
+.bio-honor-cat {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ada-ink-light-muted);
+}
+
+.bio-honors-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+}
+
+@media (max-width: 960px) {
+  .bio-dossier-grid,
+  .bio-edu-layout,
+  .bio-chapter-row {
+    grid-template-columns: 1fr;
+  }
+  .bio-honor-row {
+    grid-template-columns: 36px 1fr;
+    gap: 0.4rem 1rem;
+  }
+  .bio-honor-year {
+    grid-column: 2;
+  }
+  .bio-honor-main {
+    grid-column: 2;
+  }
+  .bio-honor-cat {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .bio-page-progress {
+    display: none;
+  }
+  .bio-quick-facts > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  .bio-fellowships-grid {
+    grid-template-columns: 1fr;
+  }
+  .bio-edu-item {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}

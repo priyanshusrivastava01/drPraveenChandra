@@ -1,0 +1,147 @@
+/* Cardiology palette applied to the retained editorial layout. */
+
+:root {
+  --ada-light: #f3f8fd;
+  --ada-dark: #05223a;
+  --ada-dark-elevated: #083457;
+  --ada-ink-dark: #09223a;
+  --ada-ink-dark-muted: rgba(37, 65, 92, 0.76);
+  --ada-ink-light: #f3f8fd;
+  --ada-ink-light-muted: rgba(227, 240, 250, 0.72);
+  --ada-border-dark: rgba(9, 34, 58, 0.15);
+  --ada-border-light: rgba(227, 240, 250, 0.2);
+  --ada-teal: #0b6b78;
+  --ada-gold: #b8821c;
+
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ada-pad: clamp(20px, 3.6vw, 56px);
+  --header-h: 78px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 17.0667px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ada-light);
+  color: var(--ada-ink-dark);
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.ada-container {
+  width: 100%;
+  padding-inline: var(--ada-pad);
+  margin-inline: auto;
+}
+
+/* Signature Pill Button (Dark / Light variants matching ADA) */
+.ada-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 0.65rem 0.55rem 1.35rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 240ms var(--ease-expo), background-color 220ms ease, color 220ms ease;
+}
+
+.ada-pill-btn--light {
+  background: #ffffff;
+  color: var(--ada-dark);
+}
+
+.ada-pill-btn--dark {
+  background: var(--ada-dark);
+  color: #ffffff;
+}
+
+.ada-pill-btn--outline-light {
+  border: 1px solid rgba(234, 232, 232, 0.35);
+  color: #ffffff;
+}
+
+.ada-pill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 240ms var(--ease-expo);
+}
+
+.ada-pill-btn--light .ada-pill-icon {
+  background: var(--ada-dark);
+  color: #ffffff;
+}
+
+.ada-pill-btn--dark .ada-pill-icon {
+  background: #ffffff;
+  color: var(--ada-dark);
+}
+
+.ada-pill-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ada-pill-btn:hover .ada-pill-icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-h: 66px;
+  }
+}

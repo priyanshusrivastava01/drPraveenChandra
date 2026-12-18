@@ -1,0 +1,171 @@
+/* ============================================================
+   StickyDeviceStack.css – Pinned Section + Left Rising Image Stack
+   ============================================================ */
+
+.pinned-split-root {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.pinned-images-stage {
+  position: relative;
+  height: clamp(360px, 50vh, 455px);
+  width: 100%;
+  overflow: visible;
+}
+
+.pinned-img-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(300px, 42vh, 385px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #05223a;
+  cursor: pointer;
+  will-change: transform;
+  box-shadow: 0 20px 50px rgba(5, 34, 58, 0.2), 0 -4px 16px rgba(5, 34, 58, 0.1);
+}
+
+.pinned-img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sticky-img-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(5, 34, 58, 0.48) 100%);
+  pointer-events: none;
+}
+
+.sticky-img-num {
+  position: absolute;
+  left: 1.15rem;
+  bottom: 1.05rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 9999px;
+  background: rgba(5, 34, 58, 0.86);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pinned-text-col {
+  width: 100%;
+}
+
+.sticky-split-text-card {
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  border-left: 2px solid var(--accent-gold);
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 0 18px 18px 0;
+  box-shadow: 0 12px 34px rgba(5, 34, 58, 0.06);
+}
+
+.sticky-text-rail {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.sticky-rail-pill {
+  padding: 0.25rem 0.62rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: transparent;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.sticky-rail-pill.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+.sticky-text-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 225px;
+}
+
+.sticky-device-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.sticky-device-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  line-height: 1.14;
+  color: var(--ink-primary);
+}
+
+.sticky-device-mechanism {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-body);
+}
+
+.sticky-device-benefit {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.sticky-device-benefit strong {
+  color: var(--accent-teal);
+}
+
+.sticky-device-footer {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .pinned-split-root {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .pinned-images-stage {
+    height: 250px;
+  }
+
+  .pinned-img-card {
+    position: relative;
+    display: none;
+  }
+
+  .pinned-img-card.is-mobile-active {
+    display: block;
+  }
+
+  .sticky-text-content {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pinned-img-card {
+    position: relative;
+  }
+}

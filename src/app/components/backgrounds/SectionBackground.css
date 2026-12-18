@@ -1,0 +1,72 @@
+/* SectionBackground.css – Strictly scroll-driven medical vector, cinema backdrop & ECG layers */
+
+.sec-bg-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scroll-scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sec-bg-cine-media {
+  position: absolute;
+  inset: -4%;
+  opacity: 0.16;
+  filter: saturate(0.88) contrast(1.06);
+  will-change: transform;
+}
+
+.sec-bg-layer--dark .sec-bg-cine-media {
+  opacity: 0.22;
+  mix-blend-mode: luminosity;
+}
+
+.sec-bg-cine-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.sec-bg-gradient-drift {
+  position: absolute;
+  inset: 0;
+  opacity: 0.72;
+}
+
+.sec-bg-layer--light .sec-bg-gradient-drift {
+  background:
+    radial-gradient(circle at 20% 24%, rgba(0, 91, 148, 0.065) 0%, transparent 50%),
+    radial-gradient(circle at 82% 76%, rgba(9, 124, 124, 0.075) 0%, transparent 48%);
+}
+
+.sec-bg-layer--dark .sec-bg-gradient-drift {
+  background:
+    radial-gradient(circle at 80% 22%, rgba(126, 200, 240, 0.16) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(9, 124, 124, 0.2) 0%, transparent 48%);
+}
+
+.sec-bg-ecg-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  width: 100%;
+  height: 92px;
+}
+
+.sec-bg-ecg-path {
+  stroke: rgba(0, 91, 148, 0.26);
+}
+
+.sec-bg-layer--dark .sec-bg-ecg-path {
+  stroke: rgba(126, 200, 240, 0.32);
+}

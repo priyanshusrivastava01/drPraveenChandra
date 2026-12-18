@@ -1,0 +1,257 @@
+/* ============================================================
+   ScrollSvgPathway.css – Scroll-progress-driven SVG storytelling
+   ============================================================ */
+
+.pathway-scroll-section {
+  position: relative;
+  min-height: 175vh;
+  padding: clamp(72px, 8vw, 118px) 0;
+  background: linear-gradient(155deg, #041d32 0%, #07395c 52%, #0a5869 100%);
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+.pathway-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 28% 36%, rgba(56, 189, 248, 0.16) 0%, transparent 52%),
+    radial-gradient(circle at 72% 64%, rgba(240, 201, 117, 0.13) 0%, transparent 48%);
+}
+
+.pathway-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.pathway-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.pathway-header-copy {
+  max-width: 680px;
+}
+
+.pathway-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.1vw, 3.35rem);
+  line-height: 1.08;
+  color: #ffffff;
+  margin-top: 10px;
+}
+
+.pathway-subheading {
+  margin-top: 14px;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  line-height: 1.6;
+  color: rgba(235, 244, 252, 0.82);
+  max-width: 58ch;
+}
+
+.pathway-telemetry {
+  min-width: 220px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(5, 34, 58, 0.55);
+}
+
+.pathway-telemetry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.pathway-telemetry-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(235, 244, 252, 0.72);
+}
+
+.pathway-telemetry-value {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-gold-light);
+}
+
+.pathway-progress-track {
+  height: 3px;
+  width: 100%;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.pathway-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-gold-light), #38bdf8);
+}
+
+.pathway-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+}
+
+.pathway-canvas-column {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+
+.pathway-svg-frame {
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(165deg, rgba(4, 25, 43, 0.92) 0%, rgba(9, 61, 94, 0.72) 100%);
+  box-shadow: 0 24px 60px rgba(2, 16, 29, 0.42);
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.pathway-frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(226, 240, 252, 0.75);
+}
+
+.pathway-frame-stage {
+  color: var(--accent-gold-light);
+}
+
+.pathway-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pathway-grid-lines line {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+
+.pathway-ghost-stroke {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.11);
+  stroke-width: 1.5;
+}
+
+.pathway-svg-labels text {
+  fill: rgba(226, 240, 252, 0.65);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+.pathway-stages-column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 8vh, 64px);
+  padding: 12px 0 clamp(24px, 12vh, 96px);
+}
+
+.pathway-stage-card {
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 36, 61, 0.62);
+  transition: border-color var(--t-med) ease, background-color var(--t-med) ease;
+}
+
+.pathway-stage-card.is-active {
+  border-color: rgba(240, 201, 117, 0.58);
+  background: rgba(9, 54, 88, 0.85);
+}
+
+.pathway-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.pathway-stage-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(240, 201, 117, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-gold-light);
+}
+
+.pathway-stage-phase {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7ec8f0;
+}
+
+.pathway-stage-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.pathway-stage-detail {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: rgba(235, 244, 252, 0.82);
+}
+
+@media (max-width: 960px) {
+  .pathway-scroll-section {
+    min-height: auto;
+  }
+
+  .pathway-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pathway-canvas-column {
+    position: relative;
+    top: auto;
+  }
+
+  .pathway-stages-column {
+    gap: 16px;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pathway-scroll-section {
+    min-height: auto;
+  }
+
+  .pathway-canvas-column {
+    position: relative;
+    top: auto;
+  }
+}

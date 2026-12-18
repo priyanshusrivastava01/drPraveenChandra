@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#005B94"/>
-  <path d="M12 34h10l5-12 7 22 6-15 4 5h8" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="32" fill="#05223a"/>
+  <text x="32" y="40" fill="#f3f8fd" font-family="Georgia,serif" font-size="25" text-anchor="middle">PC</text>
 </svg>

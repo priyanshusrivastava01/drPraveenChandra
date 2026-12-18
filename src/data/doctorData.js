@@ -396,7 +396,7 @@ export const MEDIA_VIDEOS = [
     category: 'Procedure Guide',
     type: 'procedure',
     description: 'Dr. Praveen Chandra explains how non-surgical TAVI valve replacement restores aortic valve function without open-heart surgery at Medanta.',
-    thumbnail: '/images/media/yt_pN7kxeZa6lw.webp',
+    thumbnail: '/images/media/video_thumb_1.jpg',
     duration: '6:15',
   },
   {
@@ -406,7 +406,7 @@ export const MEDIA_VIDEOS = [
     category: 'National Recognition',
     type: 'media',
     description: 'Official ceremony marking the conferment of India’s Padma Shri civilian honor upon Dr. Praveen Chandra by the President of India.',
-    thumbnail: '/images/media/yt_H1T_rMzAEHc.webp',
+    thumbnail: '/images/media/video_thumb_2.jpg',
     duration: '4:20',
   },
   {
@@ -416,7 +416,7 @@ export const MEDIA_VIDEOS = [
     category: 'Technology & Innovation',
     type: 'procedure',
     description: 'Dr. Praveen Chandra demonstrates sonic pressure-wave lithotripsy to safely treat heavily calcified coronary blockages.',
-    thumbnail: '/images/media/yt_uhFE-UMylNk.webp',
+    thumbnail: '/images/media/video_thumb_3.jpg',
     duration: '4:10',
   },
   {
@@ -426,18 +426,8 @@ export const MEDIA_VIDEOS = [
     category: 'Patient Story',
     type: 'patient-story',
     description: 'Veteran Indian Air Force Wing Commander Jagat Singh shares his recovery after non-surgical TAVI valve replacement.',
-    thumbnail: '/images/media/yt_e52MrvaDIQ4.webp',
+    thumbnail: '/images/media/video_thumb_4.jpg',
     duration: '4:55',
-  },
-  {
-    id: 'v5',
-    youtubeId: '6r2Ura2w2Ac',
-    title: 'Transcatheter Aortic Valve Replacement (TAVR) Patient Recovery',
-    category: 'Patient Story',
-    type: 'patient-story',
-    description: 'Patient and family recount their smooth recovery at Medanta following catheter-based aortic valve replacement.',
-    thumbnail: '/images/media/yt_6r2Ura2w2Ac.webp',
-    duration: '5:42',
   },
   {
     id: 'v6',
@@ -446,7 +436,7 @@ export const MEDIA_VIDEOS = [
     category: 'Doctor Talk',
     type: 'informational',
     description: 'Dr. Praveen Chandra shares practical guidance on preventive screening and recognizing early warning signs of heart disease.',
-    thumbnail: '/images/media/yt_WbOGBKvd8RQ.webp',
+    thumbnail: '/images/media/video_thumb_6.jpg',
     duration: '3:30',
   },
   {
@@ -456,7 +446,7 @@ export const MEDIA_VIDEOS = [
     category: 'Doctor Talk',
     type: 'informational',
     description: 'Dr. Praveen Chandra explains why cardiovascular risk rises during cold winter months and essential protective measures.',
-    thumbnail: '/images/media/yt_BbOOLj4HmuE.webp',
+    thumbnail: '/images/media/video_thumb_7.jpg',
     duration: '5:10',
   },
   {
@@ -466,7 +456,7 @@ export const MEDIA_VIDEOS = [
     category: 'Doctor Talk',
     type: 'informational',
     description: 'Dr. Praveen Chandra discusses daily cardiovascular wellness, medication adherence, and staying active safely.',
-    thumbnail: '/images/media/yt_SmOaCo7TkvM.webp',
+    thumbnail: '/images/media/video_thumb_8.jpg',
     duration: '4:05',
   },
   {

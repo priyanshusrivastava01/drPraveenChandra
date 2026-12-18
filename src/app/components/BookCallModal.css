@@ -1,0 +1,88 @@
+.ada-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(12, 13, 18, 0.86);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.ada-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  background: var(--ada-dark);
+  border: 1px solid var(--ada-border-light);
+  border-radius: 20px;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  color: var(--ada-ink-light);
+}
+
+.ada-modal-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid var(--ada-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ada-modal-body h2,
+.ada-modal-thanks h2 {
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+.ada-modal-sub {
+  font-size: 0.88rem;
+  color: var(--ada-ink-light-muted);
+  margin-bottom: 0.9rem;
+}
+
+.ada-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.ada-modal-form input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ada-border-light);
+  padding: 0.75rem 0;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.ada-modal-form select {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ada-border-light);
+  padding: 0.75rem 0;
+  color: #fff;
+  font: inherit;
+}
+.ada-modal-form select option { color: var(--ada-dark); }
+
+.ada-modal-form input:focus {
+  border-bottom-color: #ffffff;
+}
+
+.ada-modal-thanks p {
+  font-size: 0.95rem;
+  color: var(--ada-ink-light-muted);
+}
+
+.ada-modal-contact-list { display: flex; flex-direction: column; gap: 0.65rem; margin: 1.2rem 0 1.6rem; font-size: 0.9rem; }
+.ada-modal-contact-list a { width: fit-content; border-bottom: 1px solid var(--ada-border-light); padding-bottom: 0.18rem; }
+.ada-modal-contact-list a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }

@@ -1,0 +1,129 @@
+/* VideoModal.css – Cardiology documentary video dialog */
+
+.vmodal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5, 34, 58, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.vmodal-card {
+  width: 100%;
+  max-width: 880px;
+  background: #ffffff;
+  border: 1px solid var(--ada-border-dark);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(5, 34, 58, 0.28);
+}
+
+@media (max-width: 768px) {
+  .vmodal-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(5, 34, 58, 0.78);
+  }
+}
+
+.vmodal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--ada-light);
+  border-bottom: 1px solid var(--ada-border-dark);
+}
+
+.vmodal-meta-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ada-teal);
+}
+
+.vmodal-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vmodal-yt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ada-ink-dark);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ada-border-dark);
+  background: #ffffff;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.vmodal-yt-link:hover {
+  border-color: var(--ada-teal);
+  color: var(--ada-teal);
+}
+
+.vmodal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ada-ink-dark);
+  background: #ffffff;
+  border: 1px solid var(--ada-border-dark);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.vmodal-close:hover {
+  background: var(--ada-dark);
+  color: #ffffff;
+  border-color: var(--ada-dark);
+}
+
+.vmodal-player-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #05223a;
+}
+
+.vmodal-player-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.vmodal-footer {
+  padding: 1.15rem 1.4rem 1.35rem;
+  background: #ffffff;
+}
+
+.vmodal-heading {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--ada-ink-dark);
+  margin-bottom: 0.35rem;
+}
+
+.vmodal-summary {
+  font-size: 0.9rem;
+  color: var(--ada-ink-dark-muted);
+  line-height: 1.55;
+}

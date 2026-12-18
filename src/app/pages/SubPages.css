@@ -1,0 +1,245 @@
+.ada-sub-hero {
+  padding: calc(var(--header-h) + 4.5rem) 0 4.5rem;
+}
+
+.ada-sub-hero--light {
+  background: var(--ada-light);
+  color: var(--ada-ink-dark);
+}
+
+.ada-sub-hero--dark {
+  background: var(--ada-dark);
+  color: var(--ada-ink-light);
+}
+
+.ada-sub-hero h1 {
+  font-size: clamp(3rem, 7vw, 6.4rem);
+  margin-bottom: 1.5rem;
+}
+
+.ada-sub-lead {
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  max-width: 58ch;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.ada-sub-section {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+}
+
+.ada-sub-section--dark {
+  background: var(--ada-dark);
+  color: var(--ada-ink-light);
+}
+
+.ada-sub-section--light {
+  background: var(--ada-light);
+  color: var(--ada-ink-dark);
+}
+
+.ada-about-story {
+  min-height: 52vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.ada-about-story h2 { font-size: clamp(3rem, 7vw, 6.2rem); }
+.ada-about-story p { max-width: 62ch; font-size: 1rem; line-height: 1.7; color: var(--ada-ink-dark-muted); }
+
+.ada-sub-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.ada-sub-team-img {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.ada-sub-team-card h2 {
+  font-size: 1.65rem;
+  margin-bottom: 0.2rem;
+}
+
+.ada-sub-role {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ada-ink-light-muted);
+  margin-bottom: 0.6rem;
+}
+
+.ada-sub-team-card p {
+  font-size: 0.88rem;
+  color: rgba(234, 232, 232, 0.78);
+  line-height: 1.55;
+}
+
+.ada-sub-tech-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.ada-sub-tech-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--ada-border-light);
+}
+
+.ada-sub-tech-img {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.ada-sub-num {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--ada-ink-light-muted);
+}
+
+.ada-sub-tech-copy h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  margin: 0.35rem 0 0.75rem;
+}
+
+.ada-sub-tech-copy p {
+  font-size: 0.95rem;
+  color: var(--ada-ink-light-muted);
+  line-height: 1.6;
+}
+
+.ada-sub-wide-img {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  margin: 2.5rem 0;
+}
+
+.ada-service-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.ada-service-detail-img {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.ada-sub-solutions {
+  list-style: none;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--ada-border-light);
+}
+
+.ada-sub-solutions li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--ada-border-light);
+  font-size: 0.95rem;
+}
+
+.ada-contact-loc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.ada-contact-loc-card {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ada-border-dark);
+}
+
+.ada-contact-loc-card h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.ada-contact-loc-card p {
+  font-size: 0.88rem;
+  color: var(--ada-ink-dark-muted);
+  margin-bottom: 0.6rem;
+}
+
+.ada-contact-phone {
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.ada-contact-hours {
+  font-size: 0.8rem;
+  color: var(--ada-ink-dark-muted);
+}
+
+.ada-profile-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+  max-width: 980px;
+  border-top: 1px solid var(--ada-border-dark);
+}
+
+.ada-profile-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 0;
+}
+
+.ada-profile-metrics strong { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 400; }
+.ada-profile-metrics span { font-size: 0.77rem; color: var(--ada-ink-dark-muted); }
+.ada-sub-team-grid { grid-template-columns: 1fr; }
+.ada-sub-team-card { max-width: 780px; }
+.ada-sub-team-img { aspect-ratio: 16 / 9; max-height: 510px; }
+
+.ada-career-list { margin-top: 4rem; border-top: 1px solid var(--ada-border-light); }
+.ada-career-row { display: grid; grid-template-columns: minmax(145px, 0.55fr) 2fr; gap: 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--ada-border-light); }
+.ada-career-row h2 { font-size: clamp(1.45rem, 2.3vw, 2rem); margin: 0.3rem 0 0.7rem; }
+.ada-career-row > div > p:last-child { color: var(--ada-ink-light-muted); max-width: 70ch; font-size: 0.9rem; }
+.ada-page-cta { margin-top: 2.5rem; }
+
+.ada-article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 1.4rem; }
+.ada-article-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; color: var(--ada-ink-light); }
+.ada-article-image { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 1.2rem; background: var(--ada-dark-elevated); }
+.ada-article-image img { transition: transform 600ms var(--ease-expo); }
+.ada-article-card:hover .ada-article-image img { transform: scale(1.035); }
+.ada-article-card h2 { font-size: clamp(1.45rem, 2vw, 2rem); line-height: 1.02; color: var(--ada-ink-light); margin: 0.55rem 0 0.75rem; }
+.ada-article-card p { color: var(--ada-ink-light-muted); font-size: 0.88rem; line-height: 1.55; }
+.ada-article-link { display: inline-block; margin-top: 1rem; font-size: 0.8rem; color: var(--ada-ink-light); border-bottom: 1px solid var(--ada-border-light); padding-bottom: 0.2rem; }
+.ada-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ada-detail-actions, .ada-contact-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+.ada-contact-actions { margin-top: 2rem; }
+
+@media (max-width: 900px) {
+  .ada-article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ada-profile-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .ada-sub-team-grid,
+  .ada-sub-tech-row,
+  .ada-service-detail-grid,
+  .ada-contact-loc-grid {
+    grid-template-columns: 1fr;
+  }
+  .ada-career-row { grid-template-columns: 1fr; gap: 0.5rem; }
+}
+
+@media (max-width: 600px) {
+  .ada-article-grid, .ada-video-grid { grid-template-columns: 1fr; }
+  .ada-profile-metrics { gap: 0.25rem 0.9rem; }
+}
